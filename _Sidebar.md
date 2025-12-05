@@ -15,3 +15,4 @@
 
 - [Changelog](Changelog)
 - [FAQ](FAQ)
+- [Config Reference](config-reference)
