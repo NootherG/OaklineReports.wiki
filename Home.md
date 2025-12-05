@@ -12,7 +12,6 @@ Professional report management system for Minecraft servers.
 - [Troubleshooting](Troubleshooting)
 - [Changelog](Changelog)
 - [FAQ](FAQ)
-- [Config Reference](Config-Reference)
 
 ## Overview
 
@@ -68,7 +67,7 @@ OaklineReports is a comprehensive, professional-grade reporting system designed 
 
 - [Troubleshooting Guide](Troubleshooting)
 - [SpigotMC Resource Page](https://www.spigotmc.org/resources/oaklinereports)
-- [Plugin Issues](something)
+- [GitHub Issues](https://github.com/yourusername/OaklineReports/issues) - Report bugs, request features, or ask questions
 
 ## Version
 
