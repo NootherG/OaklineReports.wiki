@@ -203,22 +203,22 @@ The plugin can handle thousands of reports efficiently, especially with MySQL. P
 
 - Check [Troubleshooting](Troubleshooting) guide
 - Check [SpigotMC resource page](https://www.spigotmc.org/resources/oaklinereports)
-- [Ask a question on GitHub](https://github.com/yourusername/OaklineReports/issues/new?template=question.md)
+- [Ask a question on GitHub](https://github.com/NootherG/OaklineReports/issues/new?template=question.md)
 - Check server logs for errors
 - Review [Configuration](Configuration) guide
 
 ### How do I report a bug?
 
-1. Check existing [GitHub Issues](https://github.com/yourusername/OaklineReports/issues) to see if it's already reported
-2. [Create a new bug report](https://github.com/yourusername/OaklineReports/issues/new?template=bug_report.md) using the bug report template
+1. Check existing [GitHub Issues](https://github.com/NootherG/OaklineReports/issues) to see if it's already reported
+2. [Create a new bug report](https://github.com/NootherG/OaklineReports/issues/new?template=bug_report.md) using the bug report template
 3. Provide all the information requested in the template (server version, plugin version, error messages, etc.)
 
 ### Can I request a feature?
 
 Yes! Feature requests are welcome:
 
-1. Check existing [GitHub Issues](https://github.com/yourusername/OaklineReports/issues) to see if it's already been requested
-2. [Create a new feature request](https://github.com/yourusername/OaklineReports/issues/new?template=feature_request.md) using the feature request template
+1. Check existing [GitHub Issues](https://github.com/NootherG/OaklineReports/issues) to see if it's already been requested
+2. [Create a new feature request](https://github.com/NootherG/OaklineReports/issues/new?template=feature_request.md) using the feature request template
 3. Describe the feature, use case, and benefits clearly
 
 ## Still Have Questions?
@@ -228,5 +228,5 @@ If your question isn't answered here:
 1. Check the relevant documentation page
 2. Review [Troubleshooting](Troubleshooting) guide
 3. Check server logs
-4. [Ask a question on GitHub](https://github.com/yourusername/OaklineReports/issues/new?template=question.md)
+4. [Ask a question on GitHub](https://github.com/NootherG/OaklineReports/issues/new?template=question.md)
 5. Visit the [SpigotMC resource page](https://www.spigotmc.org/resources/oaklinereports)
