@@ -218,7 +218,7 @@ The plugin can handle thousands of reports efficiently, especially with MySQL. P
 Yes! Feature requests are welcome:
 
 1. Check existing [GitHub Issues](https://github.com/NootherG/OaklineReports/issues) to see if it's already been requested
-2. [Create a new feature request](https://github.com/NootherG/OaklineReports/issues/new?template=feature_request.md) using the feature request template
+2. [Create a new feature request](https://github.com/NootherG/OaklineReports/issues/new?template=feature-request.md) using the feature request template
 3. Describe the feature, use case, and benefits clearly
 
 ## Still Have Questions?
