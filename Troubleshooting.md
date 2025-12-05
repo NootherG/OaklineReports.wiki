@@ -346,7 +346,7 @@ If you've tried everything above and still have issues:
 1. Check the [SpigotMC resource page](https://www.spigotmc.org/resources/oaklinereports) for updates
 2. Review the [Configuration Guide](Configuration)
 3. Check server logs for detailed error messages
-4. [Report a bug on GitHub](https://github.com/NootherG/OaklineReports/issues/new?template=bug_report.md) with the information listed above
+4. [Report a bug on GitHub](https://github.com/NootherG/OaklineReports/issues/new?template=bug-report.md) with the information listed above
 5. [Ask a question on GitHub](https://github.com/NootherG/OaklineReports/issues/new?template=question.md) if you need help
 
 ## Remember
