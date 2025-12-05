@@ -67,7 +67,7 @@ OaklineReports is a comprehensive, professional-grade reporting system designed 
 
 - [Troubleshooting Guide](Troubleshooting)
 - [SpigotMC Resource Page](https://www.spigotmc.org/resources/oaklinereports)
-- [GitHub Issues](https://github.com/yourusername/OaklineReports/issues) - Report bugs, request features, or ask questions
+- [GitHub Issues](https://github.com/NootherG/OaklineReports/issues) - Report bugs, request features, or ask questions
 
 ## Version
 
