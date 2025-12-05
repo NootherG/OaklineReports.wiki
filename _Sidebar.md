@@ -1,4 +1,6 @@
-## OaklineReports Documentation
+OaklineReports
+
+## Documentation
 
 - [Home](Home)
 - [Installation](Installation)
