@@ -9,8 +9,8 @@ OaklineReports-Bungee enables cross-server report notifications on BungeeCord ne
 ## Requirements
 
 - **BungeeCord** or **Waterfall** proxy server
-- **OaklineReports** plugin installed on all Spigot servers
-- **OaklineReports-Bungee** plugin installed on BungeeCord proxy
+- [**OaklineReports**](https://www.spigotmc.org/resources/oaklinereports-advanced-gui-based-reporting-system-1-8-1-21-x.130579/) plugin installed on all Spigot servers
+- [**OaklineReports-Bungee**](https://www.spigotmc.org/resources/oaklinereports-advanced-gui-based-reporting-system-1-8-1-21-x.130579/] plugin installed on BungeeCord proxy
 
 ## Installation
 
