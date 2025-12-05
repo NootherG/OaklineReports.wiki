@@ -11,8 +11,11 @@
 - [BungeeCord Setup](BungeeCord-Setup)
 - [Troubleshooting](Troubleshooting)
 
+## Reference
+
+- [Config Reference](Config-Reference)
+
 ## Other
 
 - [Changelog](Changelog)
 - [FAQ](FAQ)
-- [Config Reference](config-reference)
