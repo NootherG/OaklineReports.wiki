@@ -1,0 +1,374 @@
+# Configuration
+
+Complete configuration reference for OaklineReports.
+
+## Table of Contents
+
+- [Main Configuration](#main-configuration)
+- [Report Reasons](#report-reasons)
+- [Cooldown Settings](#cooldown-settings)
+- [Notification Settings](#notification-settings)
+- [Reminder Settings](#reminder-settings)
+- [Database Settings](#database-settings)
+- [Action Commands](#action-commands)
+- [GUI Configuration](#gui-configuration)
+- [Language Configuration](#language-configuration)
+
+## Main Configuration
+
+Location: `plugins/OaklineReports/config.yml`
+
+The main configuration file contains all plugin settings except GUI layouts and language messages.
+
+## Report Reasons
+
+Configure the reasons players can select when reporting.
+
+### Basic Structure
+
+```yaml
+reasons:
+  CHEATING:
+    display_name: "&3Cheating"
+    material: "DIAMOND_SWORD"
+    lore:
+      - ""
+      - "&7Report player for using"
+      - "&7cheats, hacks, or exploits"
+      - ""
+      - "&2Click &7to start report"
+```
+
+### Adding a New Reason
+
+1. Add the reason to `config.yml`:
+
+```yaml
+reasons:
+  NEW_REASON:
+    display_name: "&3New Reason"
+    material: "ITEM_NAME"
+    lore:
+      - "Description line 1"
+      - "Description line 2"
+```
+
+2. Add it to `guis/report_gui.yml` in the `reason_slots` section:
+
+```yaml
+reason_slots:
+  - slot: 10
+    reason: "NEW_REASON"
+```
+
+**Important Notes:**
+- Reason keys (e.g., `CHEATING`, `GRIEFING`) are used internally - don't change them unless you want to break existing reports
+- After adding a new reason, you MUST add it to `reason_slots` in `guis/report_gui.yml`
+- Reason keys are case-sensitive and must match exactly in both files
+- `display_name` and `material` can be changed freely
+- `lore` is optional
+
+### Available Materials
+
+Use any valid Minecraft material name. Examples:
+- `DIAMOND_SWORD`, `TNT`, `BOOK`, `PAPER`, `REDSTONE`, `BRICK`, `WRITABLE_BOOK`
+
+## Cooldown Settings
+
+Prevents players from reporting the same player multiple times within a cooldown period.
+
+```yaml
+cooldown:
+  enabled: true              # Enable/disable cooldown system
+  duration_seconds: 300      # Cooldown duration (300 = 5 minutes)
+```
+
+### How It Works
+
+- Cooldown applies per player/reason combination
+- A player can report different players without waiting
+- A player can use different reasons without waiting
+- Only the same player + same reason combination triggers cooldown
+
+### Example
+
+- Player reports "Steve" for "Cheating" → 5 minute cooldown
+- Player can immediately report "Alex" for "Cheating" (different player)
+- Player can immediately report "Steve" for "Griefing" (different reason)
+- Player must wait 5 minutes to report "Steve" for "Cheating" again
+
+## Notification Settings
+
+Configure how staff members are notified of new reports.
+
+```yaml
+notifications:
+  staff:
+    enabled: true            # Enable/disable staff notifications
+    action_bar: true         # Show notifications in action bar
+    chat: true               # Show notifications in chat
+    bungeecord:
+      enabled: false         # Enable cross-server notifications
+      server_name: ""        # Server name (leave empty to auto-detect)
+```
+
+### Notification Types
+
+- **Action Bar**: Appears above the hotbar (modern, non-intrusive)
+- **Chat**: Traditional chat message
+- **Both**: Use both methods for maximum visibility
+
+### BungeeCord Notifications
+
+When enabled, notifications are sent to all servers in your BungeeCord network.
+
+**Setup:**
+1. Install `OaklineReports-Bungee` on your BungeeCord proxy
+2. Set `bungeecord.enabled: true` on each Spigot server
+3. Set unique `server_name` for each server (e.g., "lobby1", "survival", "creative")
+
+See [BungeeCord Setup](BungeeCord-Setup) for complete setup instructions.
+
+## Reminder Settings
+
+Automatically remind staff about unresolved reports.
+
+```yaml
+reminder:
+  enabled: true              # Enable/disable reminder system
+  interval: 5                # Interval in minutes between reminders
+```
+
+### How It Works
+
+- Checks for unresolved reports at the configured interval
+- Sends a message to all online staff with `report.view` permission
+- Only sends if there are unresolved reports
+- Works with BungeeCord (reminders forwarded to all servers)
+
+### Examples
+
+- `interval: 5` = Reminders every 5 minutes
+- `interval: 10` = Reminders every 10 minutes
+- `interval: 60` = Reminders every hour
+
+## Database Settings
+
+Choose between MySQL (production) or Local YAML (development).
+
+### MySQL (Recommended)
+
+```yaml
+database:
+  type: "mysql"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "oakline_reports"
+    username: "root"
+    password: "password"
+```
+
+**Features:**
+- Automatic table creation
+- Automatic migrations
+- Connection pooling
+- Automatic reconnection on connection loss
+- Best for production servers
+
+### Local Storage
+
+```yaml
+database:
+  type: "local"
+```
+
+**Features:**
+- No database setup required
+- Data stored in YAML files:
+  - `plugins/OaklineReports/reports.yml`
+  - `plugins/OaklineReports/cooldowns.yml`
+- Automatically used if MySQL connection fails
+- Good for development and small servers
+
+**Automatic Fallback:**
+If MySQL connection fails, the plugin automatically switches to local storage and updates the config.
+
+## Action Commands
+
+Configure commands executed when staff takes action on reports.
+
+### Ban Actions
+
+```yaml
+actions:
+  ban:
+    times:
+      "1h":
+        label: "1 Hour"
+        value: "1h"
+        material: "CLOCK"
+      "1d":
+        label: "1 Day"
+        value: "1d"
+        material: "CLOCK"
+      "perm":
+        label: "Permanent"
+        value: "perm"
+        material: "BARRIER"
+```
+
+### Mute Actions
+
+```yaml
+actions:
+  mute:
+    times:
+      "1h":
+        label: "1 Hour"
+        value: "1h"
+        material: "CLOCK"
+```
+
+### Warn Actions
+
+```yaml
+actions:
+  warn:
+    default_description: "Report: {reason}"
+```
+
+### Placeholders
+
+Available placeholders in action commands:
+- `{player}` - Reported player name
+- `{reason}` - Report reason
+- `{time}` - Duration (for ban/mute)
+- `{description}` - Custom description
+
+## GUI Configuration
+
+All GUI layouts are in `plugins/OaklineReports/guis/`
+
+### Available GUI Files
+
+- `report_gui.yml` - Player report GUI
+- `reports_gui.yml` - Staff reports list
+- `claim_report.yml` - Report claiming GUI
+- `report_actions.yml` - Action buttons
+- `ban_action.yml` - Ban duration selection
+- `mute_action.yml` - Mute duration selection
+- `warn_action.yml` - Warning configuration
+- `report_history.yml` - Report history
+- `report_history_selection.yml` - History selection
+
+### Customizing GUIs
+
+Each GUI file allows you to customize:
+- **Title**: GUI window title
+- **Items**: Materials, display names, lore
+- **Slots**: Item positions (0-53 for 54-slot inventory)
+- **Colors**: Use color codes (`&3` for dark aqua, `&a` for green, etc.)
+
+### Example
+
+```yaml
+title: "&3Report Player"
+items:
+  background:
+    material: "CYAN_STAINED_GLASS_PANE"
+    display_name: " "
+```
+
+## Language Configuration
+
+Messages are in `plugins/OaklineReports/lang/`
+
+### Default Language
+
+- `en.yml` - English (default)
+
+### Adding a New Language
+
+1. Copy `en.yml` to `es.yml` (or your language code)
+2. Translate all messages
+3. Set language in `config.yml`:
+
+```yaml
+language: "es"
+```
+
+### Customizing Messages
+
+All messages support:
+- Color codes (`&3`, `&a`, `&c`, etc.)
+- Placeholders (`{player}`, `{reason}`, `{count}`, etc.)
+
+### Example
+
+```yaml
+report:
+  submitted: "{prefix} &aReport submitted successfully!"
+  failed: "{prefix} &cFailed to submit report. Please try again."
+```
+
+## Configuration Reload
+
+Reload configuration without restarting the server:
+
+```
+/oaklinereports reload
+```
+
+**What gets reloaded:**
+- Main config (`config.yml`)
+- All GUI configs (`guis/*.yml`)
+- Language files (`lang/*.yml`)
+
+**What doesn't get reloaded:**
+- Database connection (requires restart)
+- BungeeCord messenger (requires restart)
+
+## Best Practices
+
+1. **Backup configs** before making changes
+2. **Test changes** on a development server first
+3. **Use YAML validators** to check syntax
+4. **Keep reason keys consistent** across config and GUI files
+5. **Use MySQL** for production servers
+6. **Set unique server names** for BungeeCord networks
+7. **Customize messages** to match your server's style
+8. **Test permissions** after configuration changes
+
+## Troubleshooting Configuration
+
+### Config File Errors
+
+- Check YAML syntax (indentation, colons, quotes)
+- Use a YAML validator
+- Check for special characters that need escaping
+- Verify all lists use proper `-` format
+- Delete config and let plugin regenerate it
+
+### GUI Not Showing Items
+
+- Verify slot numbers are valid (0-53)
+- Check material names are correct
+- Ensure reason keys match between config and GUI files
+- Reload config: `/oaklinereports reload`
+- Check server logs for material errors
+
+### Notifications Not Working
+
+- Check `notifications.staff.enabled: true`
+- Verify permissions (`report.view`)
+- Check BungeeCord setup if using cross-server
+
+### Database Issues
+
+- Verify MySQL credentials
+- Check database exists
+- Ensure MySQL server is running
+- Check firewall/network settings
+
+For more help, see [Troubleshooting](Troubleshooting)
