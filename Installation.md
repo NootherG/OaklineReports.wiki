@@ -207,4 +207,5 @@ If you encounter issues during installation:
 1. Check [Troubleshooting](Troubleshooting) guide
 2. Check server logs for error messages
 3. Verify all requirements are met
-4. Check [SpigotMC resource page](https://www.spigotmc.org/resources/oaklinereports) for updates
+4. [Report a bug on GitHub](https://github.com/yourusername/OaklineReports/issues/new?template=bug_report.md) if the issue persists
+5. Check [SpigotMC resource page](https://www.spigotmc.org/resources/oaklinereports) for updates
