@@ -12,7 +12,7 @@ Professional report management system for Minecraft servers.
 - [Troubleshooting](Troubleshooting)
 - [Changelog](Changelog)
 - [FAQ](FAQ)
-- [Config References](Config-References)
+- [Config Reference](Config-Reference)
 
 ## Overview
 
