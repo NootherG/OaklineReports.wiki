@@ -14,7 +14,7 @@ OaklineReports-Bungee enables cross-server report notifications on BungeeCord ne
 
 ## Installation
 
-### Step 1: Install BungeeCord Plugin from [HERE](https://www.spigotmc.org/resources/oaklinereports-bungeecord-integration.130578/)
+### Step 1: Install BungeeCord Plugin
 
 1. Download `OaklineReports-Bungee-1.0.0.jar`
 2. Place it in your BungeeCord proxy's `plugins` folder
