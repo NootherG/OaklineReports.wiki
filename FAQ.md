@@ -23,7 +23,7 @@ Yes! The plugin works perfectly on a single server. BungeeCord integration is op
 
 ### Is this plugin free?
 
-Check the [SpigotMC resource page](https://www.spigotmc.org/resources/oaklinereports) for current pricing information.
+Check the [SpigotMC resource page](https://www.spigotmc.org/resources/oaklinereports-advanced-gui-based-reporting-system-1-8-1-21-x.130579/) for current pricing information.
 
 ## Installation Questions
 
