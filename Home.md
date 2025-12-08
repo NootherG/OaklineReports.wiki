@@ -47,6 +47,7 @@ OaklineReports is a comprehensive, professional-grade reporting system designed 
 - Fully customizable GUIs & messages
 - Granular permission system
 - Anonymous reporting option
+- LuckPerms integration support
 
 ## Quick Start
 
