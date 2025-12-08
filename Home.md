@@ -50,7 +50,7 @@ OaklineReports is a comprehensive, professional-grade reporting system designed 
 
 ## Quick Start
 
-1. Download `OaklineReports-1.0.0.jar` from [SpigotMC](https://www.spigotmc.org/resources/oaklinereports)
+1. Download `OaklineReports-1.0.0.jar` from [SpigotMC](https://www.spigotmc.org/resources/oaklinereports-advanced-gui-based-reporting-system-1-8-1-21-x.130579/)
 2. Place it in your server's `plugins` folder
 3. Start your server
 4. Configure in `plugins/OaklineReports/config.yml`
@@ -66,7 +66,7 @@ OaklineReports is a comprehensive, professional-grade reporting system designed 
 ## Support
 
 - [Troubleshooting Guide](Troubleshooting)
-- [SpigotMC Resource Page](https://www.spigotmc.org/resources/oaklinereports)
+- [SpigotMC Resource Page](https://www.spigotmc.org/resources/oaklinereports-advanced-gui-based-reporting-system-1-8-1-21-x.130579/)
 - [GitHub Issues](https://github.com/NootherG/OaklineReports/issues) - Report bugs, request features, or ask questions
 
 ## Version
