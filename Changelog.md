@@ -2,7 +2,29 @@
 
 All notable changes to OaklineReports will be documented in this file.
 
-## [1.0.0] - 2025-12-04
+## [1.0.1] - 2024-12-XX
+
+### Added
+- **bStats Metrics Integration**: Added bStats metrics collection for both Spigot and BungeeCord plugins
+  - Plugin ID 28221 for Spigot plugin
+  - Plugin ID 28222 for BungeeCord plugin
+  - Custom charts for database type, BungeeCord status, reminder status, forwarding mode, and debug logging
+  - Metrics are automatically collected and sent to bStats.org
+- **LuckPerms Integration**: Full integration with LuckPerms for displaying player rank colors/prefixes
+  - Player names in all report messages and GUIs now show their LuckPerms prefix/color
+  - Works in staff notifications (chat and action bar), all GUI lore, and action messages
+  - Automatic prefix/color retrieval with 5-minute caching for performance
+  - Graceful fallback if LuckPerms is not installed
+  - Configurable via `luckperms.enabled` in config.yml
+  - Uses reflection for compatibility (no compile-time dependency required)
+  - Supports both online and offline players
+
+### Technical
+- bStats dependency properly relocated to prevent conflicts
+- LuckPerms integration uses reflection to avoid compile-time dependencies
+- All player name displays updated to use LuckPerms formatting when available
+
+## [1.0.0] - 2024-12-03
 
 ### Added
 - Initial release of OaklineReports
@@ -58,6 +80,10 @@ All notable changes to OaklineReports will be documented in this file.
 ---
 
 ## Version History
+
+### [1.0.1] - bStats & LuckPerms Integration
+- Added bStats metrics collection
+- Added LuckPerms integration for colored player names
 
 ### [1.0.0] - Initial Release
 - Complete reporting system
