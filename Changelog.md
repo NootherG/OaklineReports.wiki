@@ -2,7 +2,7 @@
 
 All notable changes to OaklineReports will be documented in this file.
 
-## [1.0.1] - 2025-12-08
+## (USER REQUEST) [1.1.0] - 2025-12-08
 
 ### Added
 - **bStats Metrics Integration**: Added bStats metrics collection for both Spigot and BungeeCord plugins
