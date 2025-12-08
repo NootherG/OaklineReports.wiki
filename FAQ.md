@@ -229,4 +229,4 @@ If your question isn't answered here:
 2. Review [Troubleshooting](Troubleshooting) guide
 3. Check server logs
 4. [Ask a question on GitHub](https://github.com/NootherG/OaklineReports/issues/new?template=question.md)
-5. Visit the [SpigotMC resource page](https://www.spigotmc.org/resources/oaklinereports)
+5. Visit the [SpigotMC resource page](https://www.spigotmc.org/resources/oaklinereports-advanced-gui-based-reporting-system-1-8-1-21-x.130579/)
