@@ -341,6 +341,18 @@ reports:
   
   # Allow players to report themselves (useful for testing)
   allow_self_report: false
+
+# ============================================
+# LUCKPERMS INTEGRATION
+# ============================================
+# Integrate with LuckPerms to show player rank colors/prefixes in report messages.
+# When enabled, player names in reports will use their LuckPerms prefix/color.
+# This helps staff quickly identify player ranks in report notifications and GUIs.
+# ============================================
+luckperms:
+  # Enable/disable LuckPerms integration
+  # When disabled, player names will use default formatting
+  enabled: true
 ```
 
 ---
