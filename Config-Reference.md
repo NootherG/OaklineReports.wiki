@@ -353,6 +353,11 @@ luckperms:
   # Enable/disable LuckPerms integration
   # When disabled, player names will use default formatting
   enabled: true
+  # Format string for player names
+  # Available placeholders: %luckperms_prefix%, %luckperms_suffix%, %player_name%, %color%
+  format: "%luckperms_prefix%%player_name%"
+  # Default color to use if no prefix/color is found (fallback)
+  default_color: "&7"
 ```
 
 ---
