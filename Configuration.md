@@ -9,6 +9,7 @@ Complete configuration reference for OaklineReports.
 - [Cooldown Settings](#cooldown-settings)
 - [Notification Settings](#notification-settings)
 - [Reminder Settings](#reminder-settings)
+- [LuckPerms Integration](#luckperms-integration)
 - [Database Settings](#database-settings)
 - [Action Commands](#action-commands)
 - [GUI Configuration](#gui-configuration)
@@ -151,6 +152,98 @@ reminder:
 - `interval: 5` = Reminders every 5 minutes
 - `interval: 10` = Reminders every 10 minutes
 - `interval: 60` = Reminders every hour
+
+## LuckPerms Integration
+
+Display player rank colors and prefixes from LuckPerms in all report messages and GUIs.
+
+```yaml
+luckperms:
+  enabled: true                    # Enable/disable LuckPerms integration
+  format: "%luckperms_prefix%%player_name%"  # Format string for player names
+  default_color: "&7"              # Fallback color if no prefix/color found
+```
+
+### How It Works
+
+When enabled, player names in reports automatically display their LuckPerms prefix and color, making it easier for staff to quickly identify player ranks.
+
+**Where It Appears:**
+- Staff notification messages (chat and action bar)
+- All GUI lore and display names
+- Report history displays
+- Action messages
+
+### Configuration Options
+
+#### `enabled`
+- **Type**: `boolean`
+- **Default**: `true`
+- **Description**: Enable or disable LuckPerms integration
+- When disabled, player names use default formatting
+
+#### `format`
+- **Type**: `string`
+- **Default**: `"%luckperms_prefix%%player_name%"`
+- **Description**: Format string for displaying player names
+- **Available Placeholders:**
+  - `%luckperms_prefix%` - Player's LuckPerms prefix (includes color codes)
+  - `%luckperms_suffix%` - Player's LuckPerms suffix
+  - `%player_name%` - The player's name
+  - `%color%` - Color from LuckPerms meta (if available)
+
+#### `default_color`
+- **Type**: `string`
+- **Default**: `"&7"` (gray)
+- **Description**: Fallback color code to use if no prefix or color is found
+- Uses standard Minecraft color codes (`&7` = gray, `&f` = white, etc.)
+
+### Examples
+
+#### Default Format
+```yaml
+format: "%luckperms_prefix%%player_name%"
+```
+**Result**: `[Admin] PlayerName` (with Admin's color)
+
+#### Custom Format with Suffix
+```yaml
+format: "%luckperms_prefix%%player_name%%luckperms_suffix%"
+```
+**Result**: `[Admin] PlayerName [VIP]` (with colors)
+
+#### Color Only
+```yaml
+format: "%color%%player_name%"
+```
+**Result**: `PlayerName` (colored based on LuckPerms meta color)
+
+### Requirements
+
+- **LuckPerms plugin** must be installed on your server
+- No additional setup required - works automatically when LuckPerms is detected
+- Works with both online and offline players
+- Compatible with all LuckPerms versions
+
+### Behavior
+
+- **If LuckPerms is installed**: Player names show with prefixes/colors
+- **If LuckPerms is not installed**: Player names use default formatting (no error)
+- **If player has no prefix**: Uses `default_color` or plain name
+- **Performance**: Uses 5-minute caching to minimize API calls
+
+### Troubleshooting
+
+**Player names not showing colors:**
+- Verify LuckPerms is installed and running
+- Check `luckperms.enabled: true` in config
+- Ensure players have prefixes configured in LuckPerms
+- Try reloading: `/oaklinereports reload`
+
+**Colors not matching:**
+- Check your `format` string includes `%luckperms_prefix%` or `%color%`
+- Verify prefix colors in LuckPerms configuration
+- Check if `default_color` is overriding the prefix color
 
 ## Database Settings
 
