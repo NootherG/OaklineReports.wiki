@@ -178,8 +178,16 @@ reminder:
 #   {player} - The reported player's name
 #   {time} - The duration (for ban/mute)
 #   {reason} - The reason text
+#
+# execute_as_player: If true, commands are executed as the staff member taking action.
+#                    If false, commands are executed from the console (default).
+#                    When executed as player, the staff member must have permissions
+#                    for the command they're executing (e.g., permission to use /ban).
 # ============================================
 actions:
+  # Execute commands as the staff member instead of console
+  # Default: false (executes from console)
+  execute_as_player: false
   # Ban action configuration
   ban:
     # Command template executed when banning a player
