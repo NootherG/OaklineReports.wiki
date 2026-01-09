@@ -12,6 +12,7 @@ Complete configuration reference for OaklineReports.
 - [LuckPerms Integration](#luckperms-integration)
 - [Database Settings](#database-settings)
 - [Action Commands](#action-commands)
+  - [Execute As Player](#execute-as-player)
 - [GUI Configuration](#gui-configuration)
 - [Language Configuration](#language-configuration)
 
@@ -290,6 +291,58 @@ If MySQL connection fails, the plugin automatically switches to local storage an
 ## Action Commands
 
 Configure commands executed when staff takes action on reports.
+
+### Execute As Player
+
+Control whether action commands are executed as the staff member or from the console.
+
+```yaml
+actions:
+  # Execute commands as the staff member instead of console
+  # Default: false (executes from console)
+  execute_as_player: false
+```
+
+#### Configuration Option
+
+**`execute_as_player`**
+- **Type**: `boolean`
+- **Default**: `false`
+- **Description**: If `true`, commands are executed as the staff member taking action. If `false`, commands are executed from the console.
+
+#### How It Works
+
+- **When `false` (default)**: Commands are executed from the console, bypassing permission checks
+- **When `true`**: Commands are executed as the staff member, requiring them to have the necessary permissions (e.g., `ban.use`, `mute.use`, `warn.use`)
+
+#### Use Cases
+
+**Execute as console (`false`) - Recommended:**
+- Staff don't need individual command permissions
+- Consistent behavior across all staff members
+- Simpler permission management
+- Commands always execute successfully (as long as the server has permissions)
+
+**Execute as player (`true`):**
+- Better audit trail (logs show which staff member executed the command)
+- Can use per-player permission checks for commands
+- Useful if your punishment plugin requires specific player permissions
+- May fail if staff member lacks required permissions
+
+#### Example
+
+```yaml
+actions:
+  execute_as_player: true
+  ban:
+    command: "ban {player} {time} {reason}"
+  mute:
+    command: "mute {player} {time} {reason}"
+  warn:
+    command: "warn {player} {reason}"
+```
+
+With `execute_as_player: true`, when a staff member bans a player, the command runs as if that staff member typed `/ban PlayerName 1d Reason` in chat. The staff member must have permission to use the `/ban` command.
 
 ### Ban Actions
 
